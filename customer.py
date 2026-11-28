@@ -1,10 +1,14 @@
 from tkinter import*
+import os
 from PIL import Image,ImageTk
 from tkinter import ttk
 import random
 import mysql.connector
+from db import get_connection
 from tkinter import messagebox
 
+
+IMAGE_DIR=os.path.join(os.path.dirname(os.path.abspath(__file__)),"image")
 
 class Cust_Win:
     def __init__(self,root):
@@ -37,7 +41,7 @@ class Cust_Win:
 
 
          #=========================logo====================
-        img2=Image.open(r"C:\Users\DELL\OneDrive\Desktop\hotel management system\image\hotellogo.jpg")
+        img2=Image.open(os.path.join(IMAGE_DIR,"hotellogo.jpg"))
         img2=img2.resize((100,40),Image.LANCZOS)
         self.photoimg2=ImageTk.PhotoImage(img2)
 
@@ -232,7 +236,7 @@ class Cust_Win:
             messagebox.showerror("Error","All fields are required",parent=self.root)
         else:
             try:
-                conn=mysql.connector.connect(host="localhost",username="root",password="PFH#23kgrw9",database="management")
+                conn=get_connection()
                 my_cursor=conn.cursor()
                 my_cursor.execute("insert into customer values(%s,%s,%s,%s,%s,%s,%s,%s,%s,%s,%s)",(self.var_ref.get(),self.var_cust_name.get(),self.var_mother.get(),self.var_gender.get(),self.var_Post.get(),self.var_mobile.get(),self.var_email.get(),self.var_nationality.get(),self.var_id_proof.get(),self.var_id_number.get(),self.var_address.get()))
                 
@@ -245,7 +249,7 @@ class Cust_Win:
                 messagebox.showwarning("Warning",f"Something went wrong:{str(es)}",parent=self.root)
 
     def fetch_deta(self):
-        conn=mysql.connector.connect(host="localhost",username="root",password="PFH#23kgrw9",database="management")
+        conn=get_connection()
         my_cursor=conn.cursor()
         my_cursor.execute("select * from customer")
         rows=my_cursor.fetchall()
@@ -278,7 +282,7 @@ class Cust_Win:
             messagebox.showerror("Error","Please enter mobile number",parent=self.root)
         else:
 
-            conn=mysql.connector.connect(host="localhost",username="root",password="PFH#23kgrw9",database="management")
+            conn=get_connection()
             my_cursor=conn.cursor()
             my_cursor.execute("update customer set Name=%s,Mother=%s,Gender=%s,PostCode=%s,Mobile=%s,Email=%s,Nationality=%s,Idproof=%s,idnumber=%s,Address=%s where Ref=%s",(self.var_cust_name.get(),self.var_mother.get(),self.var_gender.get(),self.var_Post.get(),self.var_mobile.get(),self.var_email.get(),self.var_nationality.get(),self.var_id_proof.get(),self.var_id_number.get(),self.var_address.get(),self.var_ref.get()))
 
@@ -292,7 +296,7 @@ class Cust_Win:
     def mDelete(self):
         mDelete=messagebox.askyesno("Hotel Management System","Do you want to delete this customer?",parent=self.root)
         if mDelete>0:
-            conn=mysql.connector.connect(host="localhost",username="root",password="PFH#23kgrw9",database="management")
+            conn=get_connection()
             my_cursor=conn.cursor()
             query="delete from customer where Ref=%s"
             value=(self.var_ref.get(),)
@@ -322,7 +326,7 @@ class Cust_Win:
 
 
     def search(self):
-        conn=mysql.connector.connect(host="localhost",username="root",password="PFH#23kgrw9",database="management")
+        conn=get_connection()
         my_cursor=conn.cursor()
 
         my_cursor.execute("select * from customer where "+str(self.serch_var.get())+" LIKE '%"+str(self.txt_search.get())+"%'")

@@ -1,11 +1,15 @@
 from tkinter import*
+import os
 from PIL import Image,ImageTk
 from tkinter import ttk
 import random
 from time import strftime
 from datetime import datetime
 import mysql.connector
+from db import get_connection
 from tkinter import messagebox
+
+IMAGE_DIR=os.path.join(os.path.dirname(os.path.abspath(__file__)),"image")
 
 class DetailsRoom:
     def __init__(self,root):
@@ -21,7 +25,7 @@ class DetailsRoom:
 
 
         #=========================logo======================== 
-        img2=Image.open(r"C:\Users\DELL\OneDrive\Desktop\hotel management system\image\hotellogo.jpg")
+        img2=Image.open(os.path.join(IMAGE_DIR,"hotellogo.jpg"))
         img2=img2.resize((100,40),Image.LANCZOS)
         self.photoimg2=ImageTk.PhotoImage(img2)
 
@@ -118,7 +122,7 @@ class DetailsRoom:
             messagebox.showerror("Error","All fields are required",parent=self.root)
         else:
             try:
-                conn=mysql.connector.connect(host="localhost",username="root",password="PFH#23kgrw9",database="management")
+                conn=get_connection()
                 my_cursor=conn.cursor()
                 my_cursor.execute("insert into details values(%s,%s,%s)",(self.var_floor.get(),self.var_RoomNo.get(),self.var_RoomType.get()))
                 
@@ -134,7 +138,7 @@ class DetailsRoom:
 
     #featch data
     def fetch_deta(self):
-        conn=mysql.connector.connect(host="localhost",username="root",password="PFH#23kgrw9",database="management")
+        conn=get_connection()
         my_cursor=conn.cursor()
         my_cursor.execute("select * from details")
         rows=my_cursor.fetchall()

@@ -1,11 +1,15 @@
 from tkinter import*
+import os
 from PIL import Image,ImageTk
 from tkinter import ttk
 import random
 from time import strftime
 from datetime import datetime
 import mysql.connector
+from db import get_connection
 from tkinter import messagebox
+
+IMAGE_DIR=os.path.join(os.path.dirname(os.path.abspath(__file__)),"image")
 
 class Roombooking:
     def __init__(self,root):
@@ -33,7 +37,7 @@ class Roombooking:
 
 
         #=========================logo======================== 
-        img2=Image.open(r"C:\Users\DELL\OneDrive\Desktop\hotel management system\image\hotellogo.jpg")
+        img2=Image.open(os.path.join(IMAGE_DIR,"hotellogo.jpg"))
         img2=img2.resize((100,40),Image.LANCZOS)
         self.photoimg2=ImageTk.PhotoImage(img2)
 
@@ -163,7 +167,7 @@ class Roombooking:
 
         #================Right side image===================
 
-        img3=Image.open(r"C:\Users\DELL\OneDrive\Desktop\hotel management system\image\right image 1.jpg")
+        img3=Image.open(os.path.join(IMAGE_DIR,"right image 1.jpg"))
         img3=img3.resize((520,300),Image.LANCZOS)
         self.photoimg3=ImageTk.PhotoImage(img3)
 
@@ -253,7 +257,7 @@ class Roombooking:
             messagebox.showerror("Error","All fields are required",parent=self.root)
         else:
             try:
-                conn=mysql.connector.connect(host="localhost",username="root",password="PFH#23kgrw9",database="management")
+                conn=get_connection()
                 my_cursor=conn.cursor()
                 my_cursor.execute("insert into room values(%s,%s,%s,%s,%s,%s,%s)",(self.var_contact.get(),self.var_checkin.get(),self.var_checkout.get(),self.var_roomtype.get(),self.var_roomavailable.get(),self.var_meal.get(),self.var_noofdays.get()))
                 
@@ -267,7 +271,7 @@ class Roombooking:
 
 #featch data
     def fetch_deta(self):
-        conn=mysql.connector.connect(host="localhost",username="root",password="PFH#23kgrw9",database="management")
+        conn=get_connection()
         my_cursor=conn.cursor()
         my_cursor.execute("select * from room")
         rows=my_cursor.fetchall()
@@ -291,7 +295,7 @@ class Roombooking:
     #        messagebox.showerror("Error","Please enter mobile number",parent=self.root)
     #    else:
 
-    #        conn=mysql.connector.connect(host="localhost",username="root",password="PFH#23kgrw9",database="management")
+    #        conn=get_connection()
     #        my_cursor=conn.cursor()
     #        my_cursor.execute("update room set check_in=%s,check_out=%s,roomtype=%s,roomavailable=%s,meal=%s,noOfdays=%s, where Contact=%s",(self.var_checkin.get(),self.var_checkout.get(),self.var_roomtype.get(),self.var_roomavailable.get(),self.var_meal.get(),self.var_noofdays.get(),self.var_contact.get()))
 
@@ -309,7 +313,7 @@ class Roombooking:
             messagebox.showerror("Error","Please enter mobile number",parent=self.root)
         else:
 
-            conn=mysql.connector.connect(host="localhost",username="root",password="PFH#23kgrw9",database="management")
+            conn=get_connection()
             my_cursor=conn.cursor()
             my_cursor.execute("update room set check_in=%s, check_out=%s,roomtype=%s,roomavailable=%s,meal=%s,noOfdays=%s where Contact=%s",(self.var_checkin.get(),self.var_checkout.get(),self.var_roomtype.get(),self.var_roomavailable.get(),self.var_meal.get(),self.var_noofdays.get(),self.var_contact.get()))
 
@@ -327,7 +331,7 @@ class Roombooking:
     def mDelete(self):
         mDelete=messagebox.askyesno("Hotel Management System","Do you want to delete this customer?",parent=self.root)
         if mDelete>0:
-            conn=mysql.connector.connect(host="localhost",username="root",password="PFH#23kgrw9",database="management")
+            conn=get_connection()
             my_cursor=conn.cursor()
             query="delete from room where Contact=%s"
             value=(self.var_contact.get(),)
@@ -349,7 +353,7 @@ class Roombooking:
         if self.var_contact.get()=="":
             messagebox.showerror("ERROR","Please enter contact number")
         else:
-            conn=mysql.connector.connect(host="localhost",username="root",password="PFH#23kgrw9",database="management")
+            conn=get_connection()
             my_cursor=conn.cursor()
             query=("select Name from customer where Mobile=%s")
             value=(self.var_contact.get(),)
@@ -367,7 +371,7 @@ class Roombooking:
                 showDataframe.place(x=450,y=55,width=300,height=180)
 
                 #==================Name==========================
-                conn=mysql.connector.connect(host="localhost",username="root",password="PFH#23kgrw9",database="management")
+                conn=get_connection()
                 my_cursor=conn.cursor()
                 query=("select Name from customer where mobile=%s")
                 value=(self.var_contact.get(),)
@@ -380,7 +384,7 @@ class Roombooking:
                 lbl=Label(showDataframe,text=row,font=("arial",12,"bold"))
                 lbl.place(x=90,y=0)
                 #================Gender===================
-                conn=mysql.connector.connect(host="localhost",username="root",password="PFH#23kgrw9",database="management")
+                conn=get_connection()
                 my_cursor=conn.cursor()
                 query=("select Gender from customer where mobile=%s")
                 value=(self.var_contact.get(),)
@@ -395,7 +399,7 @@ class Roombooking:
 
 
                 #=======================email=======================
-                conn=mysql.connector.connect(host="localhost",username="root",password="PFH#23kgrw9",database="management")
+                conn=get_connection()
                 my_cursor=conn.cursor()
                 query=("select Email from customer where mobile=%s")
                 value=(self.var_contact.get(),)
@@ -410,7 +414,7 @@ class Roombooking:
 
 
                 #=================nationality=======================
-                conn=mysql.connector.connect(host="localhost",username="root",password="PFH#23kgrw9",database="management")
+                conn=get_connection()
                 my_cursor=conn.cursor()
                 query=("select Nationality from customer where mobile=%s")
                 value=(self.var_contact.get(),)
@@ -424,7 +428,7 @@ class Roombooking:
                 lbl4.place(x=90,y=90)
 
                 #=================address===============================
-                conn=mysql.connector.connect(host="localhost",username="root",password="PFH#23kgrw9",database="management")
+                conn=get_connection()
                 my_cursor=conn.cursor()
                 query=("select Address from customer where mobile=%s")
                 value=(self.var_contact.get(),)
@@ -439,7 +443,7 @@ class Roombooking:
     #search system
 
     def search(self):
-        conn=mysql.connector.connect(host="localhost",username="root",password="PFH#23kgrw9",database="management")
+        conn=get_connection()
         my_cursor=conn.cursor()
 
         my_cursor.execute("select * from room where "+str(self.serch_var.get())+" LIKE '%"+str(self.txt_search.get())+"%'")

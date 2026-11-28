@@ -1,4 +1,5 @@
 from tkinter import*
+import os
 from PIL import Image, ImageTk
 from customer import Cust_Win
 from room import Roombooking
@@ -6,14 +7,16 @@ from details import DetailsRoom
 
 
 
+IMAGE_DIR=os.path.join(os.path.dirname(os.path.abspath(__file__)),"image")
+
 class HotelManagementSystem:
     def __init__(self,root):
         self.root=root
-        self.root.title("Hospital Management System")
+        self.root.title("Hotel Management System")
         self.root.geometry("1550x800+0+0")
 
         #======================1image==================
-        img1=Image.open(r"C:\Users\DELL\OneDrive\Desktop\hotel management system\image\hotelganga1.jpg")
+        img1=Image.open(os.path.join(IMAGE_DIR,"hotelganga1.jpg"))
         img1=img1.resize((1550,140),Image.LANCZOS)
         self.photoimg1=ImageTk.PhotoImage(img1)
 
@@ -21,7 +24,7 @@ class HotelManagementSystem:
         lbimg.place(x=0,y=0,width=1550,height=140)
 
         #=========================logo====================
-        img2=Image.open(r"C:\Users\DELL\OneDrive\Desktop\hotel management system\image\hotellogo.jpg")
+        img2=Image.open(os.path.join(IMAGE_DIR,"hotellogo.jpg"))
         img2=img2.resize((230,140),Image.LANCZOS)
         self.photoimg2=ImageTk.PhotoImage(img2)
 
@@ -62,7 +65,7 @@ class HotelManagementSystem:
 
         #=============================right side image===========================
 
-        img3=Image.open(r"C:\Users\DELL\OneDrive\Desktop\hotel management system\image\room.jpg")
+        img3=Image.open(os.path.join(IMAGE_DIR,"room.jpg"))
         img3=img3.resize((1310,590),Image.LANCZOS)
         self.photoimg3=ImageTk.PhotoImage(img3)
 
@@ -71,14 +74,14 @@ class HotelManagementSystem:
 
         #===============================down image=================================
 
-        img4=Image.open(r"C:\Users\DELL\OneDrive\Desktop\hotel management system\image\lobby.jpg")
+        img4=Image.open(os.path.join(IMAGE_DIR,"lobby.jpg"))
         img4=img4.resize((230,210),Image.LANCZOS)
         self.photoimg4=ImageTk.PhotoImage(img4)
 
         lbimg1=Label(main_frame,image=self.photoimg4,bd=4,relief=RIDGE)
         lbimg1.place(x=0,y=225,width=230,height=210)
 
-        img5=Image.open(r"C:\Users\DELL\OneDrive\Desktop\hotel management system\image\food.jpg")
+        img5=Image.open(os.path.join(IMAGE_DIR,"food.jpg"))
         img5=img5.resize((230,190),Image.LANCZOS)
         self.photoimg5=ImageTk.PhotoImage(img5)
 
